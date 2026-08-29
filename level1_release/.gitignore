@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Downloaded model weights (auto-downloaded at runtime, do NOT commit)
+qwen3-vl-4b-instruct/
+models/*.task
+models/*.part
+
+# Hugging Face cache / mirrors
+.huggingface/
+
+# Pipeline outputs
+result/
+
+# Logs
+*.log

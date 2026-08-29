@@ -1,0 +1,122 @@
+{
+ "kitchen_16_obj1": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj10": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj11": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj12": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj13": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj14": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj15": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj16": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj17": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj18": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj19": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj2": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj20": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj21": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj22": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj23": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj24": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj25": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj26": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj3": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj4": {
+  "type": "revolute"
+ },
+ "kitchen_16_obj5": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj6": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj7": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj8": {
+  "type": "prismatic"
+ },
+ "kitchen_16_obj9": {
+  "type": "revolute"
+ },
+ "kitchen_9_obj1": {
+  "type": "revolute"
+ },
+ "kitchen_9_obj10": {
+  "type": "prismatic"
+ },
+ "kitchen_9_obj11": {
+  "type": "revolute"
+ },
+ "kitchen_9_obj12": {
+  "type": "prismatic"
+ },
+ "kitchen_9_obj13": {
+  "type": "prismatic"
+ },
+ "kitchen_9_obj14": {
+  "type": "revolute"
+ },
+ "kitchen_9_obj2": {
+  "type": "prismatic"
+ },
+ "kitchen_9_obj3": {
+  "type": "revolute"
+ },
+ "kitchen_9_obj4": {
+  "type": "prismatic"
+ },
+ "kitchen_9_obj5": {
+  "type": "prismatic"
+ },
+ "kitchen_9_obj6": {
+  "type": "prismatic"
+ },
+ "kitchen_9_obj7": {
+  "type": "prismatic"
+ },
+ "kitchen_9_obj8": {
+  "type": "revolute"
+ },
+ "kitchen_9_obj9": {
+  "type": "revolute"
+ }
+}
