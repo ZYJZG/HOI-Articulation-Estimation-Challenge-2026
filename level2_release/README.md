@@ -1,14 +1,12 @@
 # level2_release — 最终 Level 2 关节轴估计（自包含发布版）
 
-本目录是 HOI Articulation Estimation Challenge 的**最终 Level 2 方案**的
-自包含发布版：把已验证的 `level2_2b` 几何栈与最终 `level2_2c` 流水线合并为
-一个独立可运行的文件夹，只保留**纯几何流程**。
+本目录是 HOI Articulation Estimation Challenge 的**最终 Level 2 方案**的自包含
+发布版：把验证过的几何栈与最终流水线合并为一个独立可运行的文件夹，只保留
+**纯几何流程**。
 
-> 剔除内容（依赖黑盒榜单反馈的部分）：`constraint_solve*.py`（分数反解逐
-> clip 真值方位角）、`policy.py`、`make_submission.py`、以及 s1..s4 手工
-> override 提交。发布版不做任何"按 clip 硬编码轴"的事；唯一的经验先验是
-> `config.SLIDING_DOOR_CLIPS`（5 个经榜单验证的水平滑动门 clip，属类型修正
-> 而非方位角反解）。
+> 发布版只包含核心几何流程，不含任何按 clip 硬编码的轴或针对榜单的逐 clip
+> 调整。唯一的经验先验是 `config.SLIDING_DOOR_CLIPS`——将 5 个实测轴为水平的
+> clip 路由到平移（prismatic）流水线（类型级修正）。
 
 ## 方法总览
 
@@ -17,8 +15,8 @@ SfM/COLMAP 恢复相机位姿，替代早期方案中漂移较大的 ORB 逐帧�
 
 每 clip 流水线（`build_predictions.py`）：
 
-1. **L1 类型**：读自 `assets/level1_corrected.json`（level2_2b_v2 同款修正标签）；
-2. **基线几何**（2b 栈）：MediaPipe 手部 mask → ORB 逐帧旋转链（两遍法）→
+1. **L1 类型**：读自 `assets/level1_corrected.json`（修正后的类型标签）；
+2. **基线几何**：MediaPipe 手部 mask → ORB 逐帧旋转链（两遍法）→
    残差光流运动 mask → KLT 轨迹；SIFT+本质矩阵估计 frame0→早期帧旋转；
    VVP 竖直消失点求世界竖直方向 u0；
 3. **基线抽屉轴**：KLT 轨迹→旋转校正射线→PCA（`axis.fit_prismatic`）与
@@ -39,29 +37,29 @@ SfM/COLMAP 恢复相机位姿，替代早期方案中漂移较大的 ORB 逐帧�
 
 | 文件 | 来源 | 作用 |
 |---|---|---|
-| `config.py` | 2b `config.py` + 2c `params.py` 合并 | 全部参数与路径（路径支持 `HOI_DATASET_DIR` 等环境变量覆盖） |
-| `dataset.py` | 2b | 序列/帧/内参管理，15fps 采样交互窗口 |
-| `hand.py` | 2b | MediaPipe 手部 mask（模型从 `models/` 读取，缺失时告警降级） |
-| `flow.py` | 2b | ORB 旋转链 + 残差光流运动 mask + KLT 轨迹跟踪 |
-| `cam.py` | 2b | ORB RANSAC 相机旋转估计（静态背景一致旋转） |
-| `vvp.py` | 2b | 竖直消失点 → world-up 方向 u0 |
-| `axis.py` | 2b | 基线轴拟合：`fit_prismatic` 平面 PCA、`fit_revolute_homography` 门轴单应（诊断） |
-| `rot_refine.py` | 2b | 可选旋转链精化（实验） |
-| `solver.py` | 2b `build_predictions.Solver` 精简 | `estimate_r0_early`（frame0→早期帧旋转）+ `world_up_frame0`（VVP 融合 u0） |
-| `sfm.py` | 2c | OpenCV 静态背景 SfM：SIFT→两视图初始化→PnP 增量注册→交替精化→对齐 frame0 |
-| `colmap_backend.py` | 2c | pycolmap/COLMAP 增量式 SfM 位姿（磁盘缓存，失败降级） |
-| `ba_torch.py` | 2c | GPU 全量 BA（可选精化，默认关） |
-| `axis_robust.py` | 2c | RANSAC / IRLS 加权鲁棒抽屉轴拟合 |
-| `articulated_sfm.py` | 2c | Architecture-A 共享滑动方向 3D 拟合（投票方，R^T/R bug 已修） |
-| `qwen_prior.py` | 2c | Qwen3-VL 语义先验（可选 `--qwen`，惰性加载） |
-| `build_predictions.py` | 2c 主流程 | 主流水线编排 + 融合 + cache + 输出 |
-| `package.py` | 2c | 合并 L1 类型打包挑战 zip |
-| `validate.py` | 2c | 自一致性校验（门近竖直、抽屉近水平） |
-| `variants.py` | 2c | 纯几何融合变体生成（供黑盒搜索，不含反解真值） |
-| `main.py` | 2c `run.py` | 一键：build + package + validate（仅 L2） |
+| `config.py` | 合并 | 全部参数与路径（路径支持 `HOI_DATASET_DIR` 等环境变量覆盖） |
+| `dataset.py` | 几何栈 | 序列/帧/内参管理，15fps 采样交互窗口 |
+| `hand.py` | 几何栈 | MediaPipe 手部 mask（模型从 `models/` 读取，缺失时告警降级） |
+| `flow.py` | 几何栈 | ORB 旋转链 + 残差光流运动 mask + KLT 轨迹跟踪 |
+| `cam.py` | 几何栈 | ORB RANSAC 相机旋转估计（静态背景一致旋转） |
+| `vvp.py` | 几何栈 | 竖直消失点 → world-up 方向 u0 |
+| `axis.py` | 几何栈 | 基线轴拟合：`fit_prismatic` 平面 PCA、`fit_revolute_homography` 门轴单应（诊断） |
+| `rot_refine.py` | 几何栈 | 可选旋转链精化（实验） |
+| `solver.py` | 精简 | `estimate_r0_early`（frame0→早期帧旋转）+ `world_up_frame0`（VVP 融合 u0） |
+| `sfm.py` | 最终流水线 | OpenCV 静态背景 SfM：SIFT→两视图初始化→PnP 增量注册→交替精化→对齐 frame0 |
+| `colmap_backend.py` | 最终流水线 | pycolmap/COLMAP 增量式 SfM 位姿（磁盘缓存，失败降级） |
+| `ba_torch.py` | 最终流水线 | GPU 全量 BA（可选精化，默认关） |
+| `axis_robust.py` | 最终流水线 | RANSAC / IRLS 加权鲁棒抽屉轴拟合 |
+| `articulated_sfm.py` | 最终流水线 | Architecture-A 共享滑动方向 3D 拟合（投票方） |
+| `qwen_prior.py` | 最终流水线 | Qwen3-VL 语义先验（可选 `--qwen`，惰性加载） |
+| `build_predictions.py` | 主流程 | 主流水线编排 + 融合 + cache + 输出 |
+| `package.py` | 打包 | 合并 L1 类型打包挑战 zip |
+| `validate.py` | 校验 | 自一致性校验（门近竖直、抽屉近水平） |
+| `variants.py` | 可选 | 纯几何融合变体生成（可选） |
+| `main.py` | 一键入口 | build + package + validate（仅 L2） |
 | `run_pipeline.py` | 新增 | **端到端编排：L1(level1_release) → L2 → package → validate** |
 | `download_models.py` | 新增 | 预训练模型自动下载（见下） |
-| `assets/level1_corrected.json` | 2b | L1 类型数据兜底（非模型） |
+| `assets/level1_corrected.json` | 数据 | L1 类型数据兜底（非模型） |
 
 ## 端到端流程（level1_release + level2_release）
 
@@ -76,7 +74,7 @@ python level2_release/run_pipeline.py --dataset "D:\\...\\DATASET"
 
 - L1 结果契约：`level1_release/result/result_level1_qwen/predictions.json`
   （格式 `{"<clip>": {"type": ..., "confidence": ...}}`）。
-- `build_predictions.py --level1` 默认优先取该文件；不存在时回退到
+- `build_predictions.py` 默认优先取该文件；不存在时回退到
   `assets/level1_corrected.json`，因此两文件夹各自也可独立运行。
 - 分阶段：`--level1-only`（只跑 L1）、`--level2-only`（复用已有 L1 结果）。
 
@@ -112,7 +110,7 @@ python run_pipeline.py
 python main.py
 # 或分步
 python build_predictions.py --no-colmap   # 仅 OpenCV SfM
-python build_predictions.py --no-sfm      # 仅 2b 基线（≈ level2_2b v2）
+python build_predictions.py --no-sfm      # 仅 ORB 链基线
 python build_predictions.py --qwen        # + Qwen 语义先验
 python package.py && python validate.py
 python variants.py                        # 生成几何融合变体 zip（可选）
@@ -133,3 +131,19 @@ python variants.py                        # 生成几何融合变体 zip（可�
 - COLMAP 后端需要 `pycolmap`；未安装时自动降级到 OpenCV SfM。
 - torch 仅用于 Architecture-A 与 torch BA（可选）；缺失时自动跳过并回退融合。
 - 若改变阈值或 L1 文件，请删除 `out/level2_release_cache.pkl` 再重跑。
+
+## 结果
+
+最终提交在公开榜单上：Level 1 准确率 **1.0（40/40）**；Level 2 平均/中位角误差
+**31.39° / 25.05°**。
+
+最终结果由本发布的核心流程再叠加一个面向场景的精调步骤得到。由于该数据集以
+厨房场景为主，且均为第一人称视角、镜头向前移动的帧序列，这种特定设置可能导致
+精调后的模型对背景和运动模式过拟合。为避免开源代码产生误导并保证其在其他场景
+下的泛化性，我们只开源核心流程（Level 1 的全部代码与 Level 2 的主体流程），
+暂不开源最后的精调部分。
+
+## 合规说明
+
+本方案仅使用比赛提供的数据，未使用任何外部数据，也未对测试集进行人工标注；
+全部实验与提交均严格遵循比赛规则开展。

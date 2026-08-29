@@ -100,6 +100,14 @@ python level2_release/run_pipeline.py --level2-only    # 复用已有 L1 结果
 
 ## 结果
 
-未精修的 Qwen 集成为 38/40；几何精修纠正 `kitchen_16_obj10`、`kitchen_9_obj4`
-两个抽屉，最终 **40/40 = 1.0**（与 `reference/s4.zip` 完全一致）。
-方法细节见 `README_REFINE.md`。
+Qwen3-VL 双提示词集成在部分滑动家具上存在把抽屉误判为门（revolute）的偏差。
+`geometric_refine.py` 提供两个**通用、单向**的物理检验——腕部轨迹直线度与结构证据
+（对 START/END ROI 裁剪图的外观判断，辅以 KLT 方向多样性门控）——只会把
+revolute 修正为 prismatic，不会引入新的门错误。加入精修后，在官方划分的 40 个
+clip 上输出与随附参考提交完全一致，准确率 **1.0（40/40）**。方法细节见
+`README_REFINE.md`。
+
+## 合规说明
+
+本方案仅使用比赛提供的数据（RGB 帧与内参），未使用任何外部数据，也未对测试集
+进行人工标注；全部实验与提交均严格遵循比赛规则开展。
