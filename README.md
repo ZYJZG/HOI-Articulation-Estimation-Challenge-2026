@@ -7,7 +7,7 @@
 
 > 本仓库是 **ECCV 2026 Workshop on Force-Grounded, Cross-View Articulated Manipulation** 官方竞赛
 > [**HOI Articulation Estimation Challenge**](https://www.codabench.org/competitions/17342/)
-> **第一名**（参赛 ID：`zyjzg`）的开源代码。
+> **排行榜第一名**（参赛 ID：`zyjzg`）的开源代码。
 
 English version: [README_EN.md](README_EN.md) · 子目录文档：[level1_release/README.md](level1_release/README.md) · [level2_release/README.md](level2_release/README.md)
 
