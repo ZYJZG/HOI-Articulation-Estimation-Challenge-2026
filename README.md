@@ -35,9 +35,8 @@ English version: [README_EN.md](README_EN.md) · 子目录文档：[level1_relea
 
 - **Level 1 — Type**：将关节分类为 `revolute`（转动）或 `prismatic`（滑动）；
 - **Level 2 — Axis**：估计关节**轴**——第一帧 RGB 相机坐标系下的 3D 单位方向向量；
-- **position**（可选）：轴上一点（米，同一坐标系），不参与主排名。
 
-**数据**：官方划分的 **40 个物体交互** clip，来自 `kitchen_9` 与 `kitchen_16`（如 `kitchen_9_obj1`、`kitchen_16_obj7`）。每个 clip 一个文件夹，含 `rgb/`（JPEG 帧，文件名即纳秒时间戳）与 `intrinsics.json`（相机内参）。
+**数据**：官方划分的 **40 个物体交互** clip，来自 `kitchen_9` 与 `kitchen_16`（如 `kitchen_9_obj1`、`kitchen_16_obj7`）。每个 clip 一个文件夹，含 `rgb/`（JPEG 帧，文件名即纳秒时间戳）与 `intrinsics.json`（相机内参），数据由官方提供，请前往竞赛页面寻找。
 
 **坐标约定**：所有轴与位置均表示在**第一帧 RGB 相机坐标系**（OpenCV 约定：x 向右、y 向下、z 向前，单位米）。
 
@@ -55,9 +54,6 @@ English version: [README_EN.md](README_EN.md) · 子目录文档：[level1_relea
 }
 ```
 
-**日程**：2026-07-01 开放 · 2026-08-21 截止 · 2026-09-01 公布结果。竞赛共 26 位参赛者、158 次提交。
-
-**规则要点**：数据仅可用于科研与参赛；允许使用预训练模型与外部公开资源（需在提交说明中披露）；禁止对隐藏测试集的自动探测与榜单刷分行为；获奖队伍需提交简短技术报告；冠军受邀在 ECCV 2026 Workshop 上展示工作。
 
 ## 方法总览
 
